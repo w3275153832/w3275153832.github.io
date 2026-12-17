@@ -1,1014 +1,124 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>彭诗羽是傻逼 · 字体实验场 No.006</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hurry</title>
+<meta name="description" content="hurry — personal site">
 <style>
-:root{
-  --sans:"PingFang SC","HarmonyOS Sans SC","MiSans","Alibaba PuHuiTi","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif;
-  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",serif;
-  --mono:"SFMono-Regular","JetBrains Mono","Cascadia Mono","Consolas","Courier New",monospace;
-  --ink:#08080a;
-  --paper:#efeae1;
-  --line:rgba(255,255,255,.09);
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--ink);color:#f2efe9;
-  font-family:var(--sans);
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(58% 42% at 12% 0%,rgba(255,92,60,.12),transparent 70%),
-    radial-gradient(50% 42% at 88% 16%,rgba(84,120,255,.12),transparent 72%),
-    radial-gradient(72% 50% at 50% 104%,rgba(176,68,255,.10),transparent 72%);
-}
-.grain{
-  position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-#progress{
-  position:fixed;top:0;left:0;right:0;height:2px;z-index:9999;
-  transform:scaleX(0);transform-origin:0 50%;
-  background:linear-gradient(90deg,#ff5f7a,#ffd60a,#3ddc97,#5b8cff,#c95bff);
-}
-
-/* ================= HERO ================= */
-.hero{
-  position:relative;z-index:1;
-  min-height:clamp(560px,100vh,940px);
-  min-height:clamp(560px,100svh,940px);
-  display:flex;flex-direction:column;justify-content:center;
-  gap:clamp(18px,3vh,40px);
-  padding:clamp(26px,6vw,76px);
-}
-.hero-meta{
-  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  font:500 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;
-  opacity:.5;
-}
-.hero-title{
-  margin:0;display:flex;flex-wrap:wrap;
-  font-size:clamp(2.5rem,13vw,12rem);
-  line-height:.9;letter-spacing:-.03em;font-weight:900;
-}
-.hero-title span{
-  display:inline-block;
-  animation:rise .95s cubic-bezier(.2,.82,.2,1) backwards;
-  transition:transform .45s cubic-bezier(.2,.82,.2,1),color .35s;
-}
-.hero-title span:hover{transform:translateY(-.07em);color:#fff}
-.hero-title span:nth-child(1){color:#ffe9d6;animation-delay:.05s}
-.hero-title span:nth-child(2){color:#ffc9a4;animation-delay:.11s}
-.hero-title span:nth-child(3){color:#ff9a70;animation-delay:.17s}
-.hero-title span:nth-child(4){color:#ff6b83;animation-delay:.23s}
-.hero-title span:nth-child(5){color:#cf68ff;animation-delay:.29s}
-.hero-title span:nth-child(6){color:#6f95ff;animation-delay:.35s}
-@keyframes rise{from{opacity:0;transform:translateY(.34em)}to{opacity:1;transform:none}}
-.hero-sub{
-  margin:0;max-width:44ch;line-height:1.95;
-  font-size:clamp(13px,1.55vw,16px);color:rgba(242,239,233,.62);
-}
-.hero-sub b{color:#fff;font-weight:600}
-.scroll-hint{
-  display:flex;align-items:center;gap:10px;
-  font:500 10px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;
-  color:rgba(242,239,233,.42);
-  animation:bob 2.6s ease-in-out infinite;
-}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-
-/* ================= LAYOUT ================= */
-main{
-  position:relative;z-index:1;
-  max-width:1560px;margin:0 auto;
-  padding:0 clamp(14px,4vw,64px) clamp(60px,10vh,140px);
-  display:flex;flex-direction:column;gap:clamp(26px,5vh,64px);
-}
-.hall{opacity:0;transform:translateY(42px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.hall.in{opacity:1;transform:none}
-.hall-bar{
-  display:flex;align-items:baseline;gap:12px;
-  padding:0 4px 10px;margin-bottom:12px;
-  border-bottom:1px solid var(--line);
-}
-.hall-bar .num{font:600 11px/1 var(--mono);letter-spacing:.1em;opacity:.42}
-.hall-bar h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.05em}
-.hall-bar .en{margin-left:auto;font:500 10px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;opacity:.34}
-
-.stage{
-  container-type:inline-size;
-  position:relative;
-  display:flex;align-items:center;justify-content:center;
-  padding:clamp(20px,4vw,48px);
-  min-height:clamp(290px,40vh,430px);
-  border-radius:22px;
-  border:1px solid rgba(255,255,255,.08);
-  background:#0c0c10;
-  overflow:hidden;
-  isolation:isolate;
-}
-.stage--canvas{min-height:0;height:clamp(300px,44vh,460px);padding:0}
-.stage--canvas canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
-.spec{
-  position:absolute;right:14px;bottom:12px;z-index:6;pointer-events:none;
-  font:500 9px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;opacity:.3;
-}
-
-/* ================= 01 极简 ================= */
-.stage--light{background:var(--paper);color:#0c0c0e;padding:clamp(20px,3.4cqw,44px);min-height:clamp(320px,44vh,470px)}
-.mono{width:100%;display:flex;flex-direction:column;gap:clamp(12px,2.2cqw,24px)}
-.mono-top,.mono-bot{
-  display:flex;justify-content:space-between;gap:12px;
-  font:500 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:.5;
-}
-.mono-body{
-  font-weight:900;letter-spacing:-.055em;
-  font-size:clamp(2rem,13.6cqw,7.6rem);
-  line-height:.88;
-}
-.mono-body mark{
-  background:#0c0c0e;color:var(--paper);
-  padding:0 .06em .04em;box-decoration-break:clone;
-}
-
-/* ================= 02 霓虹 ================= */
-.stage--neon{background:radial-gradient(circle at 50% 55%,#1a1424 0%,#0a0610 68%)}
-.stage--neon::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 50% 50%,rgba(255,46,151,.12),transparent 62%);
-}
-.neon{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:.04em;
-  font-weight:800;letter-spacing:.03em;
-  font-size:clamp(1.5rem,12.4cqw,8.4rem);
-  color:#fff;
-  text-shadow:
-    0 0 3px #fff,
-    0 0 10px #ff6ec7,
-    0 0 24px #ff2e97,
-    0 0 46px #ff2e97,
-    0 0 82px rgba(255,46,151,.66);
-  animation:neonPulse 5.2s ease-in-out infinite;
-}
-.neon span{animation:flicker 6.4s linear infinite;animation-delay:var(--d,0s)}
-@keyframes flicker{
-  0%,38%,41%,44%,62%,65%,100%{opacity:1}
-  39%{opacity:.42}
-  40%{opacity:.86}
-  43%{opacity:.55}
-  63%{opacity:.7}
-  64%{opacity:.95}
-}
-@keyframes neonPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16)}}
-
-/* ================= 03 空心描边 ================= */
-.stage--outline{background:#0a0a0d}
-.outline-wrap{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.2cqw,28px)}
-.outline{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:.02em;
-  font-weight:900;letter-spacing:.02em;
-  font-size:clamp(1.7rem,12.6cqw,8.4rem);
-  line-height:1;
-}
-.outline span{
-  color:transparent;-webkit-text-stroke:2px #eae6dd;
-  transition:color .3s,-webkit-text-stroke-color .3s,transform .3s;
-  cursor:default;
-}
-.outline span:hover{color:#ffd60a;-webkit-text-stroke-color:#ffd60a;transform:translateY(-.04em)}
-.outline-note{
-  font:500 10px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;
-  color:rgba(242,239,233,.36);
-}
-
-/* ================= 04 流动渐变 ================= */
-.stage--flow{background:#07070a}
-.flow{
-  font-weight:900;letter-spacing:-.01em;line-height:1.02;text-align:center;
-  font-size:clamp(1.7rem,12.4cqw,8.2rem);
-  background:linear-gradient(96deg,#ff2e63,#ff8a00,#ffd60a,#3ddc97,#3ba7ff,#a44bff,#ff2e63);
-  background-size:320% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:flow 9s linear infinite;
-  filter:drop-shadow(0 10px 40px rgba(120,80,255,.35));
-}
-@keyframes flow{from{background-position:0% 50%}to{background-position:320% 50%}}
-
-/* ================= 05 立体挤压 ================= */
-.stage--extrude{
-  background:
-    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 44px,
-    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 44px,
-    #0a0a0e;
-}
-.extrude{
-  font-weight:900;letter-spacing:.01em;color:#fff;
-  font-size:clamp(1.6rem,11.4cqw,7.6rem);
-  transform:perspective(900px) rotateX(16deg) rotateZ(-2.5deg);
-  text-shadow:
-    0 1px 0 #dcdaea,0 2px 0 #cccade,0 3px 0 #bcbad2,0 4px 0 #acacc6,
-    0 5px 0 #9c9aba,0 6px 0 #8c8aae,0 7px 0 #7c7aa2,0 8px 0 #6c6a96,
-    0 9px 0 #5c5a8a,0 10px 0 #4c4a7e,0 11px 0 #3c3a72,0 12px 0 #2e2c62,
-    0 13px 0 #222052,0 14px 0 #18163e,
-    0 26px 40px rgba(0,0,0,.62);
-}
-
-/* ================= 06 故障 ================= */
-.stage--glitch{background:#050507}
-.glitch{
-  position:relative;
-  font-weight:900;letter-spacing:.04em;
-  font-size:clamp(1.6rem,11.8cqw,8rem);
-  color:#fff;
-  animation:glitchShift 3.4s steps(1) infinite;
-}
-.glitch::before,.glitch::after{
-  content:attr(data-text);
-  position:absolute;inset:0;pointer-events:none;
-}
-.glitch::before{
-  color:#00e9ff;mix-blend-mode:screen;
-  animation:glitchA 2.6s steps(1) infinite;
-}
-.glitch::after{
-  color:#ff005c;mix-blend-mode:screen;
-  animation:glitchB 3.1s steps(1) infinite;
-}
-@keyframes glitchShift{
-  0%,88%,100%{transform:translate(0)}
-  90%{transform:translate(-.02em,.01em)}
-  92%{transform:translate(.02em,-.01em)}
-  94%{transform:translate(-.012em,-.018em)}
-}
-@keyframes glitchA{
-  0%,100%{clip-path:inset(0 0 0 0);transform:translate(-.018em,0)}
-  18%{clip-path:inset(8% 0 62% 0);transform:translate(-.055em,-.01em)}
-  20%{clip-path:inset(0 0 0 0);transform:translate(-.018em,0)}
-  54%{clip-path:inset(58% 0 12% 0);transform:translate(.045em,.018em)}
-  56%{clip-path:inset(0 0 0 0);transform:translate(-.018em,0)}
-  79%{clip-path:inset(32% 0 44% 0);transform:translate(-.065em,.01em)}
-  81%{clip-path:inset(0 0 0 0);transform:translate(-.018em,0)}
-}
-@keyframes glitchB{
-  0%,100%{clip-path:inset(0 0 0 0);transform:translate(.018em,0)}
-  22%{clip-path:inset(66% 0 6% 0);transform:translate(.055em,-.018em)}
-  24%{clip-path:inset(0 0 0 0);transform:translate(.018em,0)}
-  58%{clip-path:inset(14% 0 66% 0);transform:translate(-.055em,.01em)}
-  60%{clip-path:inset(0 0 0 0);transform:translate(.018em,0)}
-  84%{clip-path:inset(44% 0 30% 0);transform:translate(.065em,-.01em)}
-  86%{clip-path:inset(0 0 0 0);transform:translate(.018em,0)}
-}
-
-/* ================= 07 终端打字机 ================= */
-.stage--term{background:#06090a}
-.term{
-  width:min(780px,100%);
-  border-radius:12px;overflow:hidden;
-  border:1px solid rgba(126,255,168,.16);
-  background:#080d0b;
-  box-shadow:0 30px 70px -30px rgba(0,255,140,.22),0 0 0 1px rgba(0,0,0,.4) inset;
-}
-.term-bar{
-  display:flex;align-items:center;gap:7px;
-  padding:10px 13px;background:#0d1512;
-  border-bottom:1px solid rgba(126,255,168,.1);
-}
-.term-bar i{width:9px;height:9px;border-radius:50%;background:#2a3b34;display:block}
-.term-bar i:nth-child(1){background:#ff5f57}
-.term-bar i:nth-child(2){background:#febc2e}
-.term-bar i:nth-child(3){background:#28c840}
-.term-bar span{
-  margin-left:10px;font:500 10px/1 var(--mono);letter-spacing:.16em;
-  color:rgba(126,255,168,.42);text-transform:uppercase;
-}
-.term-body{
-  padding:clamp(16px,3cqw,28px) clamp(16px,3.4cqw,32px);
-  font-family:var(--mono);
-  font-size:clamp(.78rem,2.7cqw,1.1rem);
-  line-height:2;
-  color:#8ef0b0;
-}
-.term-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#5fbf85}
-.term-line .prompt{color:#3ddc97}
-.term-out{
-  font-size:clamp(1.2rem,5.8cqw,3.4rem);
-  line-height:1.5;color:#c8ffdc;font-weight:700;letter-spacing:.06em;
-  min-height:1.5em;
-  text-shadow:0 0 18px rgba(61,220,151,.45);
-}
-.caret{
-  display:inline-block;width:.55em;height:1em;vertical-align:-.12em;
-  background:#3ddc97;animation:blink 1s steps(1) infinite;margin-left:.06em;
-}
-@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-.term-line.dim{color:rgba(95,191,133,.45);font-size:.82em}
-
-/* ================= 08 竖排书法 ================= */
-.stage--ink{
-  background:linear-gradient(160deg,#efe6d2,#e3d8c0 55%,#ece2cf);
-  color:#17140f;padding:0;
-  height:clamp(360px,48vh,520px);min-height:0;
-}
-.stage--ink::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-    repeating-linear-gradient(90deg,rgba(80,60,30,.035) 0 1px,transparent 1px 4px),
-    radial-gradient(70% 60% at 78% 20%,rgba(255,255,255,.45),transparent 70%);
-}
-.ink-sheet{
-  position:relative;width:100%;height:100%;
-  display:flex;flex-direction:row-reverse;align-items:flex-start;
-  gap:clamp(10px,2.4cqw,30px);
-  padding:clamp(20px,3.2cqw,44px);
-}
-.ink-main{
-  writing-mode:vertical-rl;
-  font-family:var(--serif);font-weight:700;
-  font-size:clamp(1.5rem,7cqw,5.6rem);
-  line-height:1.12;letter-spacing:.06em;
-  text-shadow:.5px .5px 0 rgba(23,20,15,.28);
-}
-.ink-aside{
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-  gap:clamp(10px,2cqw,20px);
-  height:100%;
-}
-.ink-sign{
-  writing-mode:vertical-rl;
-  font-family:var(--serif);
-  font-size:clamp(.62rem,1.5cqw,.86rem);
-  letter-spacing:.24em;color:rgba(23,20,15,.62);
-}
-.ink-seal{
-  writing-mode:vertical-rl;
-  display:grid;place-items:center;
-  width:clamp(42px,6.6cqw,64px);height:clamp(42px,6.6cqw,64px);
-  background:#b3261e;color:#f7efe2;
-  font-family:var(--serif);font-weight:600;
-  font-size:clamp(11px,2cqw,15px);letter-spacing:.04em;
-  border-radius:2px;transform:rotate(-5deg);
-  box-shadow:inset 0 0 0 2px rgba(247,239,226,.8),0 8px 20px rgba(120,20,15,.25);
-  opacity:.92;
-}
-
-/* ================= 09 像素点阵 ================= */
-.stage--pixel{background:#07070b}
-
-/* ================= 10 朱红大印 ================= */
-.stage--seal{
-  background:
-    repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px),
-    radial-gradient(circle at 50% 45%,#f0e8d8,#e0d5c0);
-  flex-direction:column;gap:clamp(12px,2.2cqw,22px);
-}
-.bigseal{
-  --s:clamp(150px,33cqw,320px);
-  writing-mode:vertical-rl;
-  width:var(--s);height:var(--s);
-  padding:calc(var(--s)*.06);
-  background:#b3261e;color:#f9f1e4;
-  font-family:var(--serif);font-weight:700;
-  font-size:calc(var(--s)*.25);
-  line-height:1.12;letter-spacing:.01em;
-  text-align:center;overflow:hidden;
-  border-radius:3px;
-  transform:rotate(-4deg);
-  box-shadow:
-    inset 0 0 0 4px rgba(249,241,228,.92),
-    inset 0 0 0 6px rgba(179,38,30,.9),
-    0 26px 50px -18px rgba(90,20,15,.45);
-  transition:transform .6s cubic-bezier(.2,.82,.2,1);
-}
-.bigseal:hover{transform:rotate(-1.2deg) scale(1.015)}
-.seal-note{
-  font:500 10px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;
-  color:rgba(23,20,15,.42);
-}
-
-/* ================= 11 毛玻璃 ================= */
-.stage--glass{background:#08080c}
-.blob{position:absolute;border-radius:50%;filter:blur(52px);opacity:.85;pointer-events:none}
-.blob.b1{width:44%;aspect-ratio:1;left:-6%;top:-14%;background:rgba(255,88,140,.55);animation:float1 13s ease-in-out infinite}
-.blob.b2{width:40%;aspect-ratio:1;right:-4%;top:8%;background:rgba(88,122,255,.55);animation:float2 16s ease-in-out infinite}
-.blob.b3{width:36%;aspect-ratio:1;left:32%;bottom:-22%;background:rgba(80,230,190,.45);animation:float3 19s ease-in-out infinite}
-@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(9%,12%)}}
-@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-11%,9%)}}
-@keyframes float3{0%,100%{transform:translate(0,0)}50%{transform:translate(6%,-12%)}}
-.glass{
-  position:relative;z-index:2;
-  padding:clamp(20px,4cqw,44px) clamp(24px,5.6cqw,70px);
-  border-radius:26px;
-  background:rgba(255,255,255,.075);
-  border:1px solid rgba(255,255,255,.2);
-  -webkit-backdrop-filter:blur(18px) saturate(150%);
-  backdrop-filter:blur(18px) saturate(150%);
-  box-shadow:0 34px 70px -26px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4);
-}
-.glass-txt{
-  display:block;
-  font-size:clamp(1.3rem,8.6cqw,6rem);
-  font-weight:700;letter-spacing:.04em;color:#fff;
-  text-shadow:0 2px 22px rgba(0,0,0,.35);
-}
-
-/* ================= 12 跑马灯 ================= */
-.stage--marquee{display:block;padding:0;background:#0a0a0d}
-.mq-wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2cqw,22px)}
-.marquee{overflow:hidden;white-space:nowrap;width:100%}
-.marquee-track{display:flex;width:max-content;animation:mv 22s linear infinite}
-.marquee.rev .marquee-track{animation-direction:reverse;animation-duration:26s}
-@keyframes mv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.mq-group{display:flex;align-items:center;flex:none}
-.mq-group span{
-  font-weight:900;letter-spacing:.02em;
-  font-size:clamp(1.4rem,7.6cqw,5.2rem);
-  line-height:1.2;
-}
-.mq-group em{
-  font-style:normal;color:#ffd60a;margin:0 .34em;
-  font-size:clamp(.8rem,3.4cqw,1.7rem);opacity:.8;
-}
-.marquee.solid{background:#ffd60a;color:#0a0a0d}
-.marquee.solid .mq-group em{color:#ff2e97}
-.marquee.ghost .mq-group span{
-  color:transparent;-webkit-text-stroke:1.5px rgba(242,239,233,.55);
-}
-.marquee.ghost .mq-group em{color:rgba(255,214,10,.65)}
-
-/* ================= 13 粒子 ================= */
-.stage--particles{background:radial-gradient(circle at 50% 50%,#0b1020,#05060a 72%)}
-
-/* ================= 14 漫画爆炸 ================= */
-.stage--comic{
-  background:#ffd400;
-  border-color:rgba(0,0,0,.2);
-}
-.stage--comic::before{
-  content:"";position:absolute;left:-40%;top:-60%;width:180%;height:220%;
-  background:repeating-conic-gradient(from 0deg at 50% 50%,
-    rgba(0,0,0,0) 0deg 7deg,rgba(0,0,0,.07) 7deg 14deg);
-  animation:spin 60s linear infinite;
-  pointer-events:none;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.comic-wrap{position:relative;z-index:2;text-align:center}
-.comic-word{
-  display:inline-block;
-  font-weight:900;line-height:1;
-  font-size:clamp(1.7rem,11.4cqw,7.8rem);
-  color:#ff2d55;letter-spacing:.01em;
-  text-shadow:
-    -.035em -.035em 0 #111,.035em -.035em 0 #111,
-    -.035em .035em 0 #111,.035em .035em 0 #111,
-    0 -.035em 0 #111,0 .035em 0 #111,
-    -.035em 0 0 #111,.035em 0 0 #111,
-    .045em .06em 0 rgba(17,17,17,.85);
-  transform:rotate(-4deg);
-  animation:jitter 1.05s ease-in-out infinite;
-}
-@keyframes jitter{
-  0%,100%{transform:rotate(-4deg) translate(0,0)}
-  25%{transform:rotate(-2.6deg) translate(1.5px,-2px)}
-  50%{transform:rotate(-5.2deg) translate(-2px,1.5px)}
-  75%{transform:rotate(-3.4deg) translate(1px,2px)}
-}
-.comic-bang{
-  display:block;margin-top:.3em;
-  font:900 clamp(.9rem,4cqw,1.9rem)/1 var(--mono);
-  letter-spacing:.3em;color:#111;opacity:.55;
-}
-
-/* ================= FOOTER ================= */
-footer{
-  position:relative;z-index:1;
-  padding:clamp(30px,6vh,80px) clamp(20px,5vw,72px) clamp(50px,9vh,110px);
-  border-top:1px solid var(--line);
-  display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-end;
-}
-.foot-main{
-  font-weight:900;letter-spacing:-.02em;
-  font-size:clamp(1.3rem,4.4vw,2.6rem);line-height:1.1;
-  opacity:.9;
-}
-.foot-note{
-  font:500 10px/1.9 var(--mono);letter-spacing:.2em;text-transform:uppercase;
-  color:rgba(242,239,233,.34);text-align:right;
-}
-@media (max-width:640px){
-  .hall-bar .en{display:none}
-  .foot-note{text-align:left}
-  .stage{border-radius:16px}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}
-  .hall{opacity:1!important;transform:none!important}
-  html{scroll-behavior:auto}
-}
+  :root {
+    --bg: #0a0a0b;
+    --fg: #f4f4f5;
+    --muted: #a1a1aa;
+    --accent: #e4e4e7;
+    --line: #27272a;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #fafafa;
+      --fg: #18181b;
+      --muted: #52525b;
+      --accent: #27272a;
+      --line: #e4e4e7;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 18vh 24px 96px;
+  }
+  h1 {
+    font-size: clamp(2.75rem, 8vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .tagline {
+    margin-top: 16px;
+    font-size: 1.125rem;
+    color: var(--muted);
+  }
+  section { margin-top: 72px; }
+  h2 {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  ul { list-style: none; }
+  li { border-bottom: 1px solid var(--line); }
+  li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 4px;
+    color: var(--fg);
+    text-decoration: none;
+    transition: padding-left 0.15s ease;
+  }
+  li a:hover { padding-left: 12px; }
+  li a .desc { color: var(--muted); font-size: 0.9375rem; text-align: right; }
+  li a .arrow { color: var(--muted); }
+  p.about { margin-top: 20px; color: var(--muted); max-width: 52ch; }
+  footer {
+    margin-top: 96px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.875rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  footer a { color: var(--muted); }
 </style>
 </head>
 <body>
-<div id="progress"></div>
-<div class="grain"></div>
-
-<header class="hero">
-  <div class="hero-meta">
-    <span>TYPEFACE LAB</span>
-    <span>NO.006</span>
-    <span>HTML / CSS / CANVAS</span>
-  </div>
-  <h1 class="hero-title" aria-label="彭诗羽是傻逼">
-    <span>彭</span><span>诗</span><span>羽</span><span>是</span><span>傻</span><span>逼</span>
-  </h1>
-  <p class="hero-sub">六个字，十四种设计。<br><b>往下滚</b>，看同一句话能有多少种表情。</p>
-  <div class="scroll-hint">↓ 往下滚动</div>
-</header>
-
 <main>
+  <h1>hurry</h1>
+  <p class="tagline">Building things on the internet.</p>
 
-  <!-- 01 -->
-  <section class="hall" id="h01">
-    <div class="hall-bar"><span class="num">01</span><h2>巨型极简</h2><span class="en">Monumental</span></div>
-    <div class="stage stage--light">
-      <div class="mono">
-        <div class="mono-top"><span>Font weight 900</span><span>Tracking −5.5%</span></div>
-        <div class="mono-body">彭诗羽是<br><mark>傻逼</mark></div>
-        <div class="mono-bot"><span>No.006 / 二〇二六</span><span>Sans-serif</span></div>
-      </div>
-      <span class="spec">Layout / Type only</span>
-    </div>
+  <section>
+    <h2>About</h2>
+    <p class="about">
+      Hi, I'm hurry. This is my corner of the internet — a place for
+      projects, experiments, and whatever I'm working on next.
+    </p>
   </section>
 
-  <!-- 02 -->
-  <section class="hall" id="h02">
-    <div class="hall-bar"><span class="num">02</span><h2>霓虹灯管</h2><span class="en">Neon Tube</span></div>
-    <div class="stage stage--neon">
-      <div class="neon" aria-label="彭诗羽是傻逼">
-        <span style="--d:0s">彭</span><span style="--d:.7s">诗</span><span style="--d:1.4s">羽</span><span style="--d:2.1s">是</span><span style="--d:2.8s">傻</span><span style="--d:3.5s">逼</span>
-      </div>
-      <span class="spec">Text-shadow / Flicker</span>
-    </div>
+  <section>
+    <h2>Links</h2>
+    <ul>
+      <li>
+        <a href="https://github.com/w3275153832">
+          <span>GitHub</span>
+          <span class="desc">@w3275153832 <span class="arrow">&rarr;</span></span>
+        </a>
+      </li>
+    </ul>
   </section>
 
-  <!-- 03 -->
-  <section class="hall" id="h03">
-    <div class="hall-bar"><span class="num">03</span><h2>空心描边</h2><span class="en">Outline</span></div>
-    <div class="stage stage--outline">
-      <div class="outline-wrap">
-        <div class="outline" aria-label="彭诗羽是傻逼">
-          <span>彭</span><span>诗</span><span>羽</span><span>是</span><span>傻</span><span>逼</span>
-        </div>
-        <div class="outline-note">Hover 逐字填充</div>
-      </div>
-      <span class="spec">-webkit-text-stroke</span>
-    </div>
-  </section>
-
-  <!-- 04 -->
-  <section class="hall" id="h04">
-    <div class="hall-bar"><span class="num">04</span><h2>流动渐变</h2><span class="en">Gradient Flow</span></div>
-    <div class="stage stage--flow">
-      <div class="flow">彭诗羽是傻逼</div>
-      <span class="spec">Background-clip / Text</span>
-    </div>
-  </section>
-
-  <!-- 05 -->
-  <section class="hall" id="h05">
-    <div class="hall-bar"><span class="num">05</span><h2>立体挤压</h2><span class="en">3D Extrude</span></div>
-    <div class="stage stage--extrude">
-      <div class="extrude">彭诗羽是傻逼</div>
-      <span class="spec">Layered shadow / Perspective</span>
-    </div>
-  </section>
-
-  <!-- 06 -->
-  <section class="hall" id="h06">
-    <div class="hall-bar"><span class="num">06</span><h2>故障艺术</h2><span class="en">Glitch</span></div>
-    <div class="stage stage--glitch">
-      <div class="glitch" data-text="彭诗羽是傻逼">彭诗羽是傻逼</div>
-      <span class="spec">Clip-path / RGB split</span>
-    </div>
-  </section>
-
-  <!-- 07 -->
-  <section class="hall" id="h07">
-    <div class="hall-bar"><span class="num">07</span><h2>终端打字机</h2><span class="en">Typewriter</span></div>
-    <div class="stage stage--term">
-      <div class="term">
-        <div class="term-bar"><i></i><i></i><i></i><span>bash — 80×24</span></div>
-        <div class="term-body">
-          <div class="term-line"><span class="prompt">~/lab $</span> echo "彭诗羽是傻逼"</div>
-          <div class="term-out"><span id="typeText"></span><span class="caret"></span></div>
-          <div class="term-line dim">// 光标在闪，字一个一个长出来</div>
-        </div>
-      </div>
-      <span class="spec">JavaScript / Loop</span>
-    </div>
-  </section>
-
-  <!-- 08 -->
-  <section class="hall" id="h08">
-    <div class="hall-bar"><span class="num">08</span><h2>竖排书法</h2><span class="en">Vertical Ink</span></div>
-    <div class="stage stage--ink">
-      <div class="ink-sheet">
-        <div class="ink-main">彭诗羽是傻逼</div>
-        <div class="ink-aside">
-          <div class="ink-sign">丙午年冬 · 于灯下</div>
-          <div class="ink-seal">傻逼</div>
-        </div>
-      </div>
-      <span class="spec">Writing-mode / Serif</span>
-    </div>
-  </section>
-
-  <!-- 09 -->
-  <section class="hall" id="h09">
-    <div class="hall-bar"><span class="num">09</span><h2>像素点阵</h2><span class="en">Pixel Matrix</span></div>
-    <div class="stage stage--canvas stage--pixel">
-      <canvas id="pixelCanvas" aria-label="彭诗羽是傻逼 像素点阵"></canvas>
-      <span class="spec">Canvas 2D / Sampling</span>
-    </div>
-  </section>
-
-  <!-- 10 -->
-  <section class="hall" id="h10">
-    <div class="hall-bar"><span class="num">10</span><h2>朱红大印</h2><span class="en">Vermilion Seal</span></div>
-    <div class="stage stage--seal">
-      <div class="bigseal">彭诗羽是傻逼</div>
-      <div class="seal-note">已阅 · 存档</div>
-      <span class="spec">Vertical flow / 3×2</span>
-    </div>
-  </section>
-
-  <!-- 11 -->
-  <section class="hall" id="h11">
-    <div class="hall-bar"><span class="num">11</span><h2>毛玻璃</h2><span class="en">Frosted Glass</span></div>
-    <div class="stage stage--glass">
-      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-      <div class="glass"><span class="glass-txt">彭诗羽是傻逼</span></div>
-      <span class="spec">Backdrop-filter / Blur</span>
-    </div>
-  </section>
-
-  <!-- 12 -->
-  <section class="hall" id="h12">
-    <div class="hall-bar"><span class="num">12</span><h2>跑马灯</h2><span class="en">Marquee</span></div>
-    <div class="stage stage--marquee">
-      <div class="mq-wrap">
-        <div class="marquee solid">
-          <div class="marquee-track">
-            <div class="mq-group"><span>彭诗羽是傻逼</span><em>✦</em><span>彭诗羽是傻逼</span><em>✦</em><span>彭诗羽是傻逼</span><em>✦</em><span>彭诗羽是傻逼</span><em>✦</em></div>
-            <div class="mq-group"><span>彭诗羽是傻逼</span><em>✦</em><span>彭诗羽是傻逼</span><em>✦</em><span>彭诗羽是傻逼</span><em>✦</em><span>彭诗羽是傻逼</span><em>✦</em></div>
-          </div>
-        </div>
-        <div class="marquee ghost rev">
-          <div class="marquee-track">
-            <div class="mq-group"><span>彭诗羽是傻逼</span><em>✦</em><span>彭诗羽是傻逼</span><em>✦</em><span>彭诗羽是傻逼</span><em>✦</em><span>彭诗羽是傻逼</span><em>✦</em></div>
-            <div class="mq-group"><span>彭诗羽是傻逼</span><em>✦</em><span>彭诗羽是傻逼</span><em>✦</em><span>彭诗羽是傻逼</span><em>✦</em><span>彭诗羽是傻逼</span><em>✦</em></div>
-          </div>
-        </div>
-      </div>
-      <span class="spec">Infinite scroll / TranslateX</span>
-    </div>
-  </section>
-
-  <!-- 13 -->
-  <section class="hall" id="h13">
-    <div class="hall-bar"><span class="num">13</span><h2>粒子聚合</h2><span class="en">Particles</span></div>
-    <div class="stage stage--canvas stage--particles">
-      <canvas id="particleCanvas" aria-label="彭诗羽是傻逼 粒子"></canvas>
-      <span class="spec">Canvas 2D / Mouse repel</span>
-    </div>
-  </section>
-
-  <!-- 14 -->
-  <section class="hall" id="h14">
-    <div class="hall-bar"><span class="num">14</span><h2>漫画爆炸</h2><span class="en">Comic Burst</span></div>
-    <div class="stage stage--comic">
-      <div class="comic-wrap">
-        <div class="comic-word">彭诗羽是傻逼</div>
-        <span class="comic-bang">— POW! —</span>
-      </div>
-      <span class="spec">Conic gradient / Jitter</span>
-    </div>
-  </section>
-
+  <footer>
+    <span>&copy; <span id="year"></span> hurry</span>
+    <span>hurry.is-a.dev</span>
+  </footer>
 </main>
-
-<footer>
-  <div class="foot-main">彭诗羽是傻逼<br><span style="opacity:.45">十四种写法，同一句话。</span></div>
-  <div class="foot-note">TYPEFACE LAB · NO.006<br>单文件 · 无依赖 · 2026</div>
-</footer>
-
 <script>
-(function () {
-  'use strict';
-
-  var TEXT = '彭诗羽是傻逼';
-  var FONT = '"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Source Han Sans SC",sans-serif';
-
-  /* ---------- 滚动进度 ---------- */
-  var bar = document.getElementById('progress');
-  var pending = false;
-  function onScroll() {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(function () {
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
-      pending = false;
-    });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
-
-  /* ---------- 进场动画 ---------- */
-  var halls = document.querySelectorAll('.hall');
-  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function revealInView() {
-    for (var i = 0; i < halls.length; i++) {
-      var h = halls[i];
-      if (h.classList.contains('in')) continue;
-      var r = h.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.96 && r.bottom > 0) h.classList.add('in');
-    }
-  }
-
-  if (!calm && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
-    halls.forEach(function (h) { io.observe(h); });
-    window.addEventListener('load', function () {
-      revealInView();
-      setTimeout(revealInView, 350);
-      setTimeout(revealInView, 1100);
-    });
-    window.addEventListener('hashchange', function () { setTimeout(revealInView, 120); });
-  } else {
-    halls.forEach(function (h) { h.classList.add('in'); });
-  }
-
-  /* ---------- 打字机 ---------- */
-  var typeEl = document.getElementById('typeText');
-  if (typeEl) {
-    var i = 0, phase = 'type';
-    var paint = function () { typeEl.textContent = TEXT.slice(0, i); };
-    var loop = function () {
-      if (phase === 'type') {
-        i++;
-        paint();
-        if (i >= TEXT.length) { phase = 'hold'; setTimeout(loop, 1600); }
-        else setTimeout(loop, 240);
-        return;
-      }
-      if (phase === 'hold') { phase = 'del'; setTimeout(loop, 90); return; }
-      i--;
-      paint();
-      if (i <= 0) { i = 0; phase = 'type'; setTimeout(loop, 700); return; }
-      setTimeout(loop, 78);
-    };
-    setTimeout(loop, 500);
-  }
-
-  /* ---------- 文字像素采样 ---------- */
-  function sampleText(W, H, fillRatio) {
-    var off = document.createElement('canvas');
-    off.width = W; off.height = H;
-    var oc = off.getContext('2d');
-    var fs = W / 6.2;
-    oc.font = '900 ' + fs + 'px ' + FONT;
-    var w0 = oc.measureText(TEXT).width || fs * 6;
-    fs = fs * (W * fillRatio) / w0;
-    oc.font = '900 ' + fs + 'px ' + FONT;
-    oc.textAlign = 'center';
-    oc.textBaseline = 'middle';
-    oc.fillStyle = '#fff';
-    oc.fillText(TEXT, W / 2, H / 2);
-    return oc.getImageData(0, 0, W, H);
-  }
-
-  /* ---------- 09 像素点阵 ---------- */
-  (function initPixel() {
-    var canvas = document.getElementById('pixelCanvas');
-    if (!canvas) return;
-    var wrap = canvas.parentNode;
-    var ctx = canvas.getContext('2d');
-    var W = 0, H = 0, dots = [], gen = 0;
-
-    function build() {
-      var rect = wrap.getBoundingClientRect();
-      W = Math.round(rect.width);
-      H = Math.round(rect.height);
-      if (W < 40 || H < 40) return;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-
-      var img = sampleText(W, H, 0.9);
-      var data = img.data;
-      var step = Math.max(4, Math.round(W / 210));
-      dots = [];
-      for (var y = 0; y < H; y += step) {
-        for (var x = 0; x < W; x += step) {
-          if (data[(y * W + x) * 4 + 3] > 120) {
-            var hue = 202 + (x / W) * 132;
-            var light = 60 + (y / Math.max(1, H)) * 16;
-            dots.push({
-              x: x, y: y,
-              d: (x / Math.max(1, W)) * 520 + Math.random() * 90,
-              c: 'hsl(' + hue.toFixed(0) + ',88%,' + light.toFixed(0) + '%)'
-            });
-          }
-        }
-      }
-      dots.sort(function (a, b) { return a.d - b.d; });
-      gen++;
-      animate(gen, step);
-    }
-
-    function animate(myGen, step) {
-      var t0 = (window.performance ? performance.now() : Date.now());
-      var s = step * 0.76;
-      function frame(now) {
-        if (myGen !== gen) return;
-        var t = now - t0;
-        ctx.clearRect(0, 0, W, H);
-        var pendingDraw = false;
-        for (var k = 0; k < dots.length; k++) {
-          var d = dots[k];
-          if (t < d.d) { pendingDraw = true; break; }
-          var p = Math.min(1, (t - d.d) / 260);
-          var size = s * p;
-          if (size <= 0.2) { pendingDraw = true; continue; }
-          ctx.fillStyle = d.c;
-          ctx.fillRect(d.x - size / 2, d.y - size / 2, size, size);
-        }
-        if (pendingDraw) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-
-    var timer = 0;
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(function () {
-        clearTimeout(timer);
-        timer = setTimeout(build, 220);
-      }).observe(wrap);
-    } else {
-      window.addEventListener('resize', function () {
-        clearTimeout(timer);
-        timer = setTimeout(build, 220);
-      });
-    }
-    build();
-  })();
-
-  /* ---------- 13 粒子 ---------- */
-  (function initParticles() {
-    var canvas = document.getElementById('particleCanvas');
-    if (!canvas) return;
-    var wrap = canvas.parentNode;
-    var ctx = canvas.getContext('2d');
-    var W = 0, H = 0, parts = [], running = false, visible = true, gen = 0;
-    var mouse = { x: -9999, y: -9999 };
-
-    function build() {
-      var rect = wrap.getBoundingClientRect();
-      W = Math.round(rect.width);
-      H = Math.round(rect.height);
-      if (W < 40 || H < 40) return;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      var img = sampleText(W, H, 0.88);
-      var data = img.data;
-      var step = Math.max(3, Math.round(W / 200));
-      var pts = [];
-      for (var y = 0; y < H; y += step) {
-        for (var x = 0; x < W; x += step) {
-          if (data[(y * W + x) * 4 + 3] > 130) pts.push([x, y]);
-        }
-      }
-      var stride = Math.max(1, Math.ceil(pts.length / 1500));
-      var spts = [];
-      for (var i = 0; i < pts.length; i += stride) spts.push(pts[i]);
-
-      parts = spts.map(function (p) {
-        return {
-          tx: p[0], ty: p[1],
-          x: p[0] + (Math.random() - 0.5) * 26,
-          y: p[1] + (Math.random() - 0.5) * 26,
-          vx: 0, vy: 0
-        };
-      });
-      gen++;
-      start(gen);
-    }
-
-    function start(myGen) {
-      running = true;
-      requestAnimationFrame(function loop() {
-        if (myGen !== gen) return;
-        if (!visible) { running = false; return; }
-        ctx.clearRect(0, 0, W, H);
-
-        var slowPts = [], fastPts = [];
-        for (var k = 0; k < parts.length; k++) {
-          var p = parts[k];
-          p.vx += (p.tx - p.x) * 0.06;
-          p.vy += (p.ty - p.y) * 0.06;
-          var dx = p.x - mouse.x, dy = p.y - mouse.y;
-          var d2 = dx * dx + dy * dy;
-          if (d2 < 16900 && d2 > 0.01) {
-            var d = Math.sqrt(d2);
-            var f = (1 - d / 130) * 6.0;
-            p.vx += (dx / d) * f;
-            p.vy += (dy / d) * f;
-          }
-          p.vx *= 0.84;
-          p.vy *= 0.84;
-          p.x += p.vx;
-          p.y += p.vy;
-          var sp = Math.abs(p.vx) + Math.abs(p.vy);
-          if (sp > 2.2) fastPts.push(p); else slowPts.push(p);
-        }
-
-        ctx.fillStyle = 'rgba(140,195,255,.6)';
-        for (var a = 0; a < slowPts.length; a++) {
-          var q = slowPts[a];
-          ctx.fillRect(q.x - 1, q.y - 1, 2, 2);
-        }
-        ctx.fillStyle = 'rgba(255,176,132,.95)';
-        for (var b = 0; b < fastPts.length; b++) {
-          var r = fastPts[b];
-          ctx.fillRect(r.x - 1.2, r.y - 1.2, 2.4, 2.4);
-        }
-
-        requestAnimationFrame(loop);
-      });
-    }
-
-    canvas.addEventListener('mousemove', function (e) {
-      var r = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - r.left;
-      mouse.y = e.clientY - r.top;
-    });
-    canvas.addEventListener('mouseleave', function () {
-      mouse.x = -9999; mouse.y = -9999;
-    });
-    canvas.addEventListener('touchmove', function (e) {
-      if (!e.touches.length) return;
-      var r = canvas.getBoundingClientRect();
-      mouse.x = e.touches[0].clientX - r.left;
-      mouse.y = e.touches[0].clientY - r.top;
-    }, { passive: true });
-    canvas.addEventListener('touchend', function () {
-      mouse.x = -9999; mouse.y = -9999;
-    });
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          visible = e.isIntersecting;
-          if (visible) start(gen);
-        });
-      }, { threshold: 0.05 }).observe(wrap);
-    } else {
-      visible = true;
-    }
-
-    var timer = 0;
-    var rebuild = function () {
-      clearTimeout(timer);
-      timer = setTimeout(build, 220);
-    };
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(rebuild).observe(wrap);
-    } else {
-      window.addEventListener('resize', rebuild);
-    }
-    build();
-  })();
-
-})();
+  document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
